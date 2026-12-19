@@ -1,0 +1,13 @@
+{
+  "name": "Petualangan Hutan 3D",
+  "short_name": "Hutan 3D",
+  "start_url": "./",
+  "scope": "./",
+  "display": "fullscreen",
+  "orientation": "landscape",
+  "background_color": "#0e2a1a",
+  "theme_color": "#2a6b3c",
+  "icons": [
+    {"src": "https://cdn.jsdelivr.net/gh/microsoft/fluentui-emoji@main/assets/Deciduous%20tree/3D/deciduous_tree_3d.png", "sizes": "256x256", "type": "image/png", "purpose": "any"}
+  ]
+}
