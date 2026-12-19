@@ -1,0 +1,20 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<title>Petualangan Hutan 3D</title>
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#2a6b3c">
+<link rel="icon" href="https://cdn.jsdelivr.net/gh/microsoft/fluentui-emoji@main/assets/Deciduous%20tree/3D/deciduous_tree_3d.png">
+<style>html,body{margin:0;height:100%;background:#0e2a1a;color:#fff;font-family:system-ui,sans-serif;display:flex;align-items:center;justify-content:center;text-align:center}</style>
+</head>
+<body>
+<div id="m">Memuat game...</div>
+<script>
+var API='https://script.google.com/macros/s/AKfycbz0xVUQ40qeext4BZKnXDUg2WjqOf1ico_mq9BfD64O9MdL6nTLizrF-yxMZjwGFH5m/exec';
+function run(t){document.open();document.write(t);document.close()}
+fetch(API+'?api=pwa').then(function(r){if(!r.ok)throw 0;return r.text()}).then(function(t){if(t.indexOf('<html')<0)throw 0;try{localStorage.setItem('hutan_src',t)}catch(e){}run(t)}).catch(function(){var c='';try{c=localStorage.getItem('hutan_src')||''}catch(e){}if(c)run(c);else document.getElementById('m').textContent='Perlu koneksi internet untuk membuka game pertama kali.'});
+</script>
+</body>
+</html>
