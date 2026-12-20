@@ -3,18 +3,37 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
-<title>Petualangan Hutan 3D</title>
+<title>Petualangan Hutan 3D - Hardianto Family Studio</title>
+<meta name="description" content="Game petualangan 3D seru untuk anak 4-7 tahun: 20 level, 20 bos, 20 teman hewan. Dari Hardianto Family Studio.">
+<meta property="og:title" content="Petualangan Hutan 3D">
+<meta property="og:description" content="Game petualangan 3D seru untuk anak: 20 level, 20 bos, 20 teman hewan!">
 <link rel="manifest" href="manifest.webmanifest">
 <meta name="theme-color" content="#2a6b3c">
 <link rel="icon" href="https://cdn.jsdelivr.net/gh/microsoft/fluentui-emoji@main/assets/Deciduous%20tree/3D/deciduous_tree_3d.png">
-<style>html,body{margin:0;height:100%;background:#0e2a1a;color:#fff;font-family:system-ui,sans-serif;display:flex;align-items:center;justify-content:center;text-align:center}</style>
+<style>html,body{margin:0;height:100%;background:radial-gradient(circle at 50% 40%,#2e7d32,#0b2e14 70%);color:#fff;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;display:flex;align-items:center;justify-content:center;text-align:center;overflow:hidden}
+.t{font-size:64px;animation:b 1s ease-in-out infinite}@keyframes b{50%{transform:translateY(-14px) rotate(-6deg)}}
+.n{font-weight:900;font-size:22px;letter-spacing:2px;margin:6px 0 2px;text-shadow:0 3px 0 #1b5e20}.s{font-size:12px;letter-spacing:4px;opacity:.8;margin-bottom:18px}
+.bar{width:min(340px,70vw);height:16px;border-radius:10px;background:rgba(0,0,0,.35);border:2px solid rgba(255,255,255,.6);overflow:hidden;margin:auto}.bar i{display:block;height:100%;width:3%;border-radius:8px;background:linear-gradient(90deg,#ffeb3b,#76ff03);transition:width .3s}
+#m{margin-top:10px;font-size:13px;font-weight:700;min-height:18px;padding:0 16px}button{margin-top:14px;border:0;border-radius:14px;padding:12px 22px;font-size:16px;font-weight:900;background:#ffca28;color:#4e342e;display:none}</style>
 </head>
 <body>
-<div id="m">Memuat game...</div>
+<div><div class="t">&#127795;</div><div class="n">PETUALANGAN HUTAN 3D</div><div class="s">HARDIANTO FAMILY STUDIO</div><div class="bar"><i id="b"></i></div><div id="m">Memuat game...</div><button id="r" onclick="location.reload()">Coba lagi</button></div>
 <script>
 var API='https://script.google.com/macros/s/AKfycbz0xVUQ40qeext4BZKnXDUg2WjqOf1ico_mq9BfD64O9MdL6nTLizrF-yxMZjwGFH5m/exec';
-function run(t){document.open();document.write(t);document.close()}
-fetch(API+'?api=pwa').then(function(r){if(!r.ok)throw 0;return r.text()}).then(function(t){if(t.indexOf('<html')<0)throw 0;try{localStorage.setItem('hutan_src',t)}catch(e){}run(t)}).catch(function(){var c='';try{c=localStorage.getItem('hutan_src')||''}catch(e){}if(c)run(c);else document.getElementById('m').textContent='Perlu koneksi internet untuk membuka game pertama kali.'});
+var MAXAGE=2*3600*1000,p=3,bi=document.getElementById('b'),mm=document.getElementById('m');
+var tk=setInterval(function(){p+=(90-p)*.05;bi.style.width=p+'%'},80);
+function msg(t){mm.textContent=t}
+function run(t){clearInterval(tk);bi.style.width='100%';setTimeout(function(){document.open();document.write(t);document.close()},60)}
+function get(k){try{return localStorage.getItem(k)}catch(e){return null}}
+function put(t){try{localStorage.setItem('hutan_src',t);localStorage.setItem('hutan_src_t',String(Date.now()))}catch(e){}}
+function fetchGame(timeout){var c=window.AbortController?new AbortController():null,tm=setTimeout(function(){if(c)c.abort()},timeout);
+ return fetch(API+'?api=pwa',c?{signal:c.signal,cache:'no-store'}:{cache:'no-store'}).then(function(r){clearTimeout(tm);if(!r.ok)throw 0;return r.text()}).then(function(t){if(t.indexOf('<html')<0||t.length<50000)throw 0;return t})}
+function tryLoad(n){return fetchGame(n<2?9000:14000).catch(function(){if(n>=4)throw 0;msg(n<1?'Memuat game...':'Server sedang ramai, mencoba lagi ('+(n+1)+')...');return new Promise(function(r){setTimeout(r,1200*(n+1)+Math.random()*1500)}).then(function(){return tryLoad(n+1)})})}
+var cached=get('hutan_src'),age=Date.now()-Number(get('hutan_src_t')||0);
+if(cached&&cached.indexOf('<html')>=0&&age<MAXAGE){run(cached)}
+else if(cached&&cached.indexOf('<html')>=0){fetchGame(5000).then(function(t){put(t);run(t)}).catch(function(){run(cached)})}
+else{tryLoad(0).then(function(t){put(t);run(t)}).catch(function(){clearInterval(tk);msg('Belum bisa terhubung. Periksa internet lalu coba lagi.');document.getElementById('r').style.display='inline-block'})}
+if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(function(){});
 </script>
 </body>
 </html>
