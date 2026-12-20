@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
-<title>Petualangan Hutan 3D - Hardianto Family Studio</title>
+<title>Jelajah Dunia Ceria - Hardianto Family Studio</title>
 <meta name="description" content="Game petualangan 3D seru untuk anak 4-7 tahun: 20 level, 20 bos, 20 teman hewan. Dari Hardianto Family Studio.">
 <meta property="og:title" content="Petualangan Hutan 3D">
 <meta property="og:description" content="Game petualangan 3D seru untuk anak: 20 level, 20 bos, 20 teman hewan!">
@@ -17,10 +17,10 @@
 #m{margin-top:10px;font-size:13px;font-weight:700;min-height:18px;padding:0 16px}button{margin-top:14px;border:0;border-radius:14px;padding:12px 22px;font-size:16px;font-weight:900;background:#ffca28;color:#4e342e;display:none}</style>
 </head>
 <body>
-<div><div class="t">&#127795;</div><div class="n">PETUALANGAN HUTAN 3D</div><div class="s">HARDIANTO FAMILY STUDIO</div><div class="bar"><i id="b"></i></div><div id="m">Memuat game...</div><button id="r" onclick="location.reload()">Coba lagi</button></div>
+<div><div class="t">&#127795;</div><div class="n">JELAJAH DUNIA CERIA</div><div class="s">HARDIANTO FAMILY STUDIO</div><div class="bar"><i id="b"></i></div><div id="m">Memuat game...</div><button id="r" onclick="location.reload()">Coba lagi</button></div>
 <script>
 var API='https://script.google.com/macros/s/AKfycbz0xVUQ40qeext4BZKnXDUg2WjqOf1ico_mq9BfD64O9MdL6nTLizrF-yxMZjwGFH5m/exec';
-var MAXAGE=2*3600*1000,p=3,bi=document.getElementById('b'),mm=document.getElementById('m');
+var MAXAGE=60*1000,p=3,bi=document.getElementById('b'),mm=document.getElementById('m');
 var tk=setInterval(function(){p+=(90-p)*.05;bi.style.width=p+'%'},80);
 function msg(t){mm.textContent=t}
 function run(t){clearInterval(tk);bi.style.width='100%';setTimeout(function(){document.open();document.write(t);document.close()},60)}
@@ -31,7 +31,7 @@ function fetchGame(timeout){var c=window.AbortController?new AbortController():n
 function tryLoad(n){return fetchGame(n<2?9000:14000).catch(function(){if(n>=4)throw 0;msg(n<1?'Memuat game...':'Server sedang ramai, mencoba lagi ('+(n+1)+')...');return new Promise(function(r){setTimeout(r,1200*(n+1)+Math.random()*1500)}).then(function(){return tryLoad(n+1)})})}
 var cached=get('hutan_src'),age=Date.now()-Number(get('hutan_src_t')||0);
 if(cached&&cached.indexOf('<html')>=0&&age<MAXAGE){run(cached)}
-else if(cached&&cached.indexOf('<html')>=0){fetchGame(5000).then(function(t){put(t);run(t)}).catch(function(){run(cached)})}
+else if(cached&&cached.indexOf('<html')>=0){fetchGame(9000).then(function(t){put(t);run(t)}).catch(function(){run(cached)})}
 else{tryLoad(0).then(function(t){put(t);run(t)}).catch(function(){clearInterval(tk);msg('Belum bisa terhubung. Periksa internet lalu coba lagi.');document.getElementById('r').style.display='inline-block'})}
 if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(function(){});
 </script>
